@@ -1619,12 +1619,14 @@ EXT.push(A => {
     return (top ? `<rect x="-400" y="-900" width="1480" height="501" fill="${top}"/>` : '') + m;
   });
   const magic = () => `<g pointer-events="none">${[40, 250, 470].map((x, i) => `<g opacity=".08"><path class="amb-tw" style="--dl:-${i * .8}s" d="M${x} -420h60l170 660h-150Z" fill="#fff"/></g>`).join('')}${Array.from({ length: 9 }, (_, i) => `<g opacity=".16"><circle class="amb-tw" style="--dl:-${(RND(i + 3) * 2.4).toFixed(1)}s" cx="${(RND(i + 11) * 660 + 10).toFixed(0)}" cy="${(RND(i + 51) * 480 - 320).toFixed(0)}" r="${(6 + RND(i) * 12).toFixed(0)}" fill="#fff"/></g>`).join('')}${Array.from({ length: 16 }, (_, i) => `<g transform="translate(${(RND(i + 90) * 660 + 10).toFixed(0)} ${(RND(i + 130) * 520 - 340).toFixed(0)})"><g class="amb-tw" style="--dl:-${(RND(i + 7) * 2.4).toFixed(1)}s">${STAR(i % 3 ? '#fff' : '#fff3a8', 3 + i % 3 * 2)}</g></g>`).join('')}</g>`;
+  /* 全場景的氛圍層:地平線薄霧、暖色光暈、地面微暗 */
+  const atmos = () => `<g pointer-events="none"><defs><linearGradient id="gAtmHz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="gAtmBl" cx=".78" cy="0" r=".8"><stop offset="0" stop-color="#fff6c8" stop-opacity=".45"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><linearGradient id="gAtmFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1040" stop-opacity="0"/><stop offset="1" stop-color="#2a1040" stop-opacity=".22"/></linearGradient></defs><rect x="-400" y="150" width="1480" height="90" fill="url(#gAtmHz)"/><rect x="-400" y="-120" width="1480" height="450" fill="url(#gAtmBl)"/><rect x="-400" y="250" width="1480" height="80" fill="url(#gAtmFl)"/></g>`;
   const Stage = {
     actors: {}, svg: null, L: {}, state: {},
     mount(host, sc, fade) {
       const n = ++MOUNT, old = host.querySelector('svg:not(.old)');
       host.querySelectorAll('svg.old').forEach(e => e.remove());
-      const bg = (inkBG(dressSky(BG[sc.bg]())) + magic()).replace(/(id="|url\(#)(g[\w-]*)/g, `$1$2_${n}`);
+      const bg = (inkBG(dressSky(BG[sc.bg]())) + atmos() + magic()).replace(/(id="|url\(#)(g[\w-]*)/g, `$1$2_${n}`);
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 680 330'); svg.setAttribute('preserveAspectRatio', 'xMidYMax meet'); svg.id = 'stage';
       svg.innerHTML = `<defs><radialGradient id="vig_${n}" cx="50%" cy="42%" r="78%"><stop offset="62%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#1a0f2e" stop-opacity=".38"/></radialGradient></defs><g class="cam"><g class="world"><g class="bgL">${bg}</g><g class="tintL"></g><g class="persistL"></g><g class="castL"></g><g class="fxL"></g><g class="wxL"></g></g></g><rect x="-400" y="-900" width="1480" height="1230" fill="url(#vig_${n})" pointer-events="none"/>`;
