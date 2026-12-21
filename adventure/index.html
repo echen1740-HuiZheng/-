@@ -3315,6 +3315,13 @@ EXT.push(A => {
 .tqdot.next{animation:tqpl 1.1s ease-in-out infinite}.tqdot.done{background:radial-gradient(circle at 35% 30%,#ffe0f0,#ff8cc0);color:#fff}@keyframes tqpl{50%{transform:scale(1.18)}}
 .tqln{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .tqdk{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s}.tqhid{position:absolute;width:70px;height:74px;margin:-37px 0 0 -37px;pointer-events:none;transition:transform .35s}.tqhid.got{transform:scale(1.25) translateY(-8px);z-index:3}
+.tqsl{position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center;gap:8px}.tqsl b{width:clamp(46px,11vw,64px);height:clamp(54px,12vw,70px);border-radius:14px;background:#fff;border:4px dashed #ffc4dd;color:#7a2d55;font-size:clamp(34px,8vw,46px);font-weight:800;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.tqsl b i{font-style:normal;opacity:.22}.tqsl b.on{border-style:solid;border-color:#7ad06a;background:#e4ffd8;transform:scale(1.08)}.tqsl b.on i{opacity:1}
+.tqpic{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:60px;line-height:1.1;text-align:center}.tqpic small{display:block;font-size:15px;color:#7a2d55;font-weight:700}
+.tqsay{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #ffc4dd;font-size:22px;padding:0;cursor:pointer}
+.tqtl{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 8px}
+.tqtl button{width:clamp(54px,13vw,72px);height:clamp(54px,13vw,72px);border-radius:16px;background:#fff;border:4px solid #ffc4dd;color:#7a2d55;font-size:clamp(30px,7vw,40px);font-weight:800;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .15s,opacity .3s}
+.tqtl button:active{transform:scale(.92)}.tqtl button.used{opacity:0;pointer-events:none;transform:scale(.4)}.tqtl button.no{animation:tqsh .4s}.tqtl button.glow{animation:tqpl 1s ease-in-out infinite;border-color:#ffd24a;background:#fff8d8}
 .tqsp{position:absolute;margin:-10px 0 0 -10px;font-size:18px;pointer-events:none;animation:tqtw 1.8s ease-in-out infinite}@keyframes tqtw{50%{opacity:.25;transform:scale(.7)}}`;
   document.head.appendChild(st);
   const TP = () => window.TPART, KINDS = () => Object.keys(TP().KINDS);
@@ -3399,7 +3406,27 @@ EXT.push(A => {
       return () => {}; }, {});
   };
 
-  ['shadow', 'count', 'sortb', 'trail', 'torch'].forEach(k => Levels.ARC.add(k));
+
+  /* 英文拼字:看圖、聽單字,把字母點成單字(每個字約 8~10 秒,兩個字約 15~20 秒) */
+  const sayEn = w => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w), v = (speechSynthesis.getVoices() || []).find(x => /^en/i.test(x.lang)); u.lang = 'en-US'; if (v) u.voice = v; u.rate = .75; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) {} };
+  const ABC = 'ABCDEFGHIJKLMNOPRSTUW';
+  Levels.spell = function (cfg, lb, win, hint) {
+    const words = (cfg.words || [['CAT', '🐱', ['貓', 'cat']]]).map(x => ({ w: String(x[0]).toUpperCase(), e: x[1], z: x[2] })), distract = cfg.distract == null ? 0 : cfg.distract, ghost = cfg.ghost == null ? 1 : cfg.ghost;
+    arena(cfg, lb, win, hint, words.length, (api, r) => { const f = api.field; f.style.background = cfg.bg || 'linear-gradient(#fff0f6,#e8f4ff)'; let round = 0, lock = false, p, wrong;
+      const load = () => { lock = false; p = 0; wrong = 0; const it = words[round], letters = it.w.split(''), pool = ABC.split('').filter(c => !letters.includes(c)), extra = shuf(pool, api.rnd).slice(0, distract); let tiles = shuf(letters.concat(extra), api.rnd); for (let k = 0; k < 4 && tiles.length > 2 && tiles.join('') === it.w; k++) tiles = shuf(letters.concat(extra), api.rnd);
+        f.innerHTML = `<div class="tqpic">${it.e}${it.z ? `<small>${T(ghost ? tx(it.z) : it.z[0])}</small>` : ''}</div><button class="tqsay">🔊</button><div class="tqsl">${letters.map(c => `<b><i>${ghost ? c : ''}</i></b>`).join('')}</div><div class="tqtl">${tiles.map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>`;
+        const slots = [...f.querySelectorAll('.tqsl b')], tb = [...f.querySelectorAll('.tqtl button')];
+        const lightNext = () => tb.forEach(b => b.classList.toggle('glow', !b.classList.contains('used') && b.dataset.c === letters[p] && (wrong >= 2 || cfg.glow)));
+        f.querySelector('.tqsay').onclick = e => { e.preventDefault(); sayEn(it.w.toLowerCase()); };
+        lite(api, r, () => sayEn(it.w.toLowerCase()), 500); lightNext();
+        tb.forEach(b => b.onpointerdown = e => { e.preventDefault(); if (lock || !api.alive(r) || b.classList.contains('used')) return;
+          if (b.dataset.c === letters[p]) { b.classList.add('used'); b.classList.remove('glow'); slots[p].classList.add('on'); slots[p].querySelector('i').textContent = letters[p]; tone(NT[p % 6], .22); p++; wrong = 0; lightNext();
+            if (p === letters.length) { lock = true; api.pop(50, 30, '💖'); lite(api, r, () => sayEn(it.w.toLowerCase()), 350); round++; api.add(1); if (round < words.length) lite(api, r, load, 1700); } }
+          else { b.classList.add('no'); tone(190, .18, .08, 'square'); api.miss(); wrong++; lightNext(); hint(['再找找看,下一個字母是哪個?', 'Look again. Which letter comes next?']); setTimeout(() => b.classList.remove('no'), 450); } }); };
+      load(); return () => { lock = true; try { speechSynthesis.cancel(); } catch (e) {} }; }, {});
+  };
+
+  ['shadow', 'count', 'sortb', 'trail', 'torch', 'spell'].forEach(k => Levels.ARC.add(k));
 })();
 
 

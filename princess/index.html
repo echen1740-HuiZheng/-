@@ -484,6 +484,7 @@ STORIES.push({ id:'ariel', title:['小美人魚','The Little Mermaid'],
             ['n',['愛麗兒和王子結婚了,海裡和陸地的朋友都來祝福。','Ariel married the prince, and friends from land and sea came to cheer.'],['arielh go 38','eric go 46','fx hearts arielh @結婚|married','fx confetti @祝福|cheer','crab jump @祝福|cheer','triton nod @祝福|cheer']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 70, words: [['FISH', '🐟', ['魚', 'fish']], ['SEA', '🌊', ['海', 'sea']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'find', q:['小比目魚在哪裡?點一點牠。','Where is Flounder? Tap him.'], hotspots:[{actor:'fish',ok:1,why:['對!黃色的小比目魚!','Yes! The yellow fish!']},{actor:'crab',ok:0,why:['這是螃蟹賽巴斯汀喔。','That is Sebastian the crab.']}] },
     2:{ type:'pick', q:['愛麗兒在海上救了誰?','Who did Ariel save at sea?'], opts:[{a:'eric',t:['王子','The prince'],ok:1,why:['對!她救了王子。','Yes! She saved the prince.']},{a:'fish',t:['小比目魚','Flounder'],ok:0,why:['不是小魚喔。','Not the fish.']},{a:'ursula',t:['烏蘇拉','Ursula'],ok:0,why:['烏蘇拉是壞巫婆喔。','Ursula is the witch.']}] },
     5:{ type:'pick', q:['愛麗兒用什麼換到雙腿?','What did Ariel trade for legs?'], opts:[{p:'💇‍♀️',t:['頭髮','Her hair'],ok:0,why:['不是頭髮,再想想。','Not her hair. Try again.']},{p:'🎵',t:['聲音','Her voice'],ok:1,why:['對!她把聲音給了烏蘇拉。','Yes! She gave away her voice.']},{p:'🍴',t:['叉子','Her fork'],ok:0,why:['不是叉子喔。','Not the fork.']}] },
@@ -578,6 +579,7 @@ STORIES.push({ id:'belle', title:['美女與野獸','Beauty and the Beast'],
             ['n',['貝兒和王子一起跳舞,從此過著幸福快樂的日子。','Belle and the prince danced together and lived happily ever after.'],['belle face none','belle go 36','adam go 48 @跳舞|danced','belle spin @跳舞|danced+500','adam bow @跳舞|danced','fx hearts belle @幸福|happily','fx confetti @幸福|happily']] ] }
   ],
   levels:{
+      5: { type: 'spell', seed: 71, words: [['ROSE', '🌹', ['玫瑰', 'rose']], ['BOOK', '📖', ['書', 'book']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['貝兒最愛做什麼?','What does Belle love to do?'], opts:[{p:'📚',t:['看書','Reading'],ok:1,why:['對!貝兒最愛看書。','Yes! Belle loves books.']},{p:'🏹',t:['打獵','Hunting'],ok:0,why:['打獵是加斯頓愛做的。','Gaston likes hunting.']},{p:'🎣',t:['釣魚','Fishing'],ok:0,why:['不是釣魚喔。','Not fishing.']}] },
     3:{ type:'pick', q:['貝兒為什麼留在城堡?','Why did Belle stay at the castle?'], opts:[{a:'maurice',t:['救爸爸','To save Papa'],ok:1,why:['對!她代替爸爸留下來。','Yes! She stayed so Papa could go.']},{p:'👑',t:['當公主','To be a princess'],ok:0,why:['不是這個原因喔。','That is not why.']},{p:'🗺️',t:['迷路了','She got lost'],ok:0,why:['迷路的是爸爸喔。','Papa was the one who got lost.']}] },
     4:{ type:'find', q:['會說話的燭台在哪裡?點一點它。','Where is the talking candlestick? Tap it.'], hotspots:[{actor:'candle',ok:1,why:['對!是燭台!','Yes, the candlestick!']},{actor:'clock',ok:0,why:['這是時鐘,再找找看。','That is the clock. Look again.']}] },
@@ -876,6 +878,7 @@ STORIES.push({ id:'cinderella', title:['灰姑娘','Cinderella'],
             ['n',['他們結婚了,從此過著幸福快樂的日子。','They were married and lived happily ever after.'],['fx confetti @結婚|married','cg turn @幸福|happily','prince nod @幸福|happily','mouse jump @幸福|happily','bird glide 46 120 @快樂|happily','fx hearts prince @快樂|happily+300']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 72, words: [['SHOE', '👠', ['鞋子', 'shoe']], ['CAT', '🐱', ['貓', 'cat']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     2:{ type:'pick', q:['誰幫灰姑娘做衣服?','Who made Cinderella a dress?'], opts:[{a:'mouse',t:['小老鼠','The mice'],ok:1,why:['對!小老鼠是她的好朋友。','Yes! The mice are her friends.']},{a:'mom',t:['繼母','Stepmother'],ok:0,why:['繼母沒有幫她喔。','The stepmother did not help.']},{a:'sis1',t:['姊姊','Stepsister'],ok:0,why:['姊姊還把衣服撕破了。','The sisters tore it!']}] },
     4:{ type:'find', q:['誰會變魔法?點一點她。','Who can do magic? Tap her.'], hotspots:[{actor:'fairy',ok:1,why:['對!是仙女教母!','Yes, the Fairy Godmother!']},{actor:'cg',ok:0,why:['這是灰姑娘喔。','That is Cinderella.']}] },
     6:{ type:'pick', q:['魔法什麼時候會消失?','When does the magic end?'], opts:[{p:'🕛',t:['十二點','Midnight'],ok:1,why:['對!十二點鐘聲一響。','Yes! At twelve o\'clock.']},{p:'🍽️',t:['吃完飯','After dinner'],ok:0,why:['不是吃完飯喔。','Not after dinner.']},{p:'☀️',t:['早上','Morning'],ok:0,why:['再想想,仙女說幾點?','What time did she say?']}] },
@@ -949,6 +952,7 @@ STORIES.push({ id:'encanto', title:['魔法滿屋','Encanto'],
             ['n',['米拉貝放上最後一個門把,魔法又回來了!','Mirabel put on the last doorknob, and the magic came back!'],['knob pop @門把|doorknob','mirabel lift @放上|put','fx flash @魔法|magic','fx sparkle mirabel #ffd08a @回來了|back','fx confetti @回來了|back+300','abuela laugh @魔法|magic']] ] }
   ],
   levels:{
+      4: { type: 'spell', seed: 73, words: [['HOME', '🏠', ['家', 'home']], ['DOOR', '🚪', ['門', 'door']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pair', q:['誰有什麼魔法?把她們配起來!','Who has which gift? Match them up!'], pairs:[[{a:'isabela',t:['伊莎貝拉','Isabela']},{p:'🌸',t:['開花','Flowers']}],[{a:'luisa',t:['露意莎','Luisa']},{p:'💪',t:['大力氣','Strength']}],[{a:'antonio',t:['安東尼歐','Antonio']},{p:'🐦',t:['和動物說話','Talk to animals']}]] },
     3:{ type:'diff', q:['找不同!右邊的圖少了誰?','Spot the difference! Who is missing on the right?'], hide:['mirabel','abuela'] },
     5:{ type:'dress', q:['露意莎好累了,幫她換一套舒服的衣服吧!','Luisa is tired. Help her change into comfy clothes!'], a:'luisa', colors:['#3a4a8a','#e86a9a','#4ab0c0','#f2c94c'] },
@@ -1013,6 +1017,7 @@ STORIES.push({ id:'frog', title:['青蛙王子','The Frog Prince'],
             ['n',['從此以後,公主說過的話,一定都會做到。','From then on, whenever the princess made a promise, she always kept it.'],['pr nod @一定|always','prince clap @做到|kept','fx sparkle pr #f2c94c @說過的話|promise','pr laugh @從此|then']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 74, words: [['FROG', '🐸', ['青蛙', 'frog']], ['PAD', '🍃', ['荷葉', 'pad']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['公主的什麼東西掉進井裡了?','What did the princess drop into the well?'], opts:[{a:'ball',t:['金球','Golden ball'],ok:1,why:['對!是她最喜歡的金球。','Yes! Her favorite golden ball.']},{p:'👟',t:['鞋子','A shoe'],ok:0,why:['不是鞋子喔。','Not a shoe.']},{p:'🍎',t:['蘋果','An apple'],ok:0,why:['蘋果是白雪公主的故事喔。','The apple is from Snow White.']}] },
     2:{ type:'find', q:['幫公主找到青蛙!點一點牠。','Help the princess find the frog! Tap it.'], hotspots:[{actor:'frog',ok:1,why:['找到青蛙了!','You found the frog!']},{actor:'pr',ok:0,why:['這是公主喔,再找找看。','That is the princess. Look again.']}] },
     4:{ type:'puzzle', q:['把晚餐這一幕拼回來!','Put the dinner scene back together!'] },
@@ -1076,6 +1081,7 @@ STORIES.push({ id:'frozen', title:['冰雪奇緣','Frozen'],
             ['n',['艾莎終於明白:愛,可以融化冬天。','Elsa finally understood: love can melt the winter.'],['fx thaw @融化|melt','elsa face none @明白|understood','elsa jump @冬天|winter','anna jump @冬天|winter','fx hearts elsa @冬天|winter+300']] ] }
   ],
   levels:{
+      4: { type: 'spell', seed: 75, words: [['SNOW', '❄️', ['雪', 'snow']], ['ICE', '🧊', ['冰', 'ice']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['艾莎有什麼魔法?','What magic does Elsa have?'], opts:[{p:'❄️',t:['冰和雪','Ice and snow'],ok:1,why:['對!她手一揮就有雪花。','Yes! She makes snow with a wave.']},{p:'🔥',t:['火','Fire'],ok:0,why:['不是火喔,她的魔法是冷的。','Not fire. Her magic is cold.']},{p:'🌈',t:['彩虹','Rainbows'],ok:0,why:['不是彩虹,再想想。','Not rainbows. Try again.']}] },
     3:{ type:'pick', q:['冰刺跑出來,艾莎覺得怎麼樣?','How did Elsa feel when the ice spikes came out?'], opts:[{p:'😨',t:['好害怕','Scared'],ok:1,why:['對,她好害怕,就跑走了。','Yes, she was scared and ran away.']},{p:'😄',t:['好開心','Happy'],ok:0,why:['她不開心喔,再想想。','She was not happy. Try again.']},{p:'😴',t:['想睡覺','Sleepy'],ok:0,why:['不是想睡覺喔。','Not sleepy.']}] },
     5:{ type:'pick', q:['艾莎在雪山上蓋了什麼?','What did Elsa build on the mountain?'], opts:[{p:'🏠',t:['小木屋','A cabin'],ok:0,why:['不是木頭做的喔。','It was not made of wood.']},{p:'🏰',t:['冰宮殿','Ice palace'],ok:1,why:['對!閃亮亮的冰宮殿。','Yes! A sparkly ice palace.']},{p:'⛵',t:['大船','A ship'],ok:0,why:['船在海上,再想想。','Ships are at sea. Try again.']}] },
@@ -1542,6 +1548,7 @@ STORIES.push({ id:'jasmine', title:['茉莉公主','Princess Jasmine'],
             ['n',['茉莉和阿拉丁,過著幸福快樂的日子。','Jasmine and Aladdin lived happily ever after.'],['jasmine go 28','aladdin go 36','fx hearts aladdin @幸福|happily','jasmine turn @快樂|happily','genie wave @快樂|happily']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 76, words: [['LAMP', '🪔', ['神燈', 'lamp']], ['SUN', '☀️', ['太陽', 'sun']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pick', q:['茉莉把什麼送給小孩?','What did Jasmine give the child?'], opts:[{p:'🍎',t:['蘋果','An apple'],ok:1,why:['對!茉莉好善良。','Yes! Jasmine is kind.']},{p:'💎',t:['寶石','A jewel'],ok:0,why:['不是寶石喔。','Not a jewel.']},{p:'👗',t:['衣服','A dress'],ok:0,why:['不是衣服,再想想。','Not a dress. Try again.']}] },
     4:{ type:'find', q:['神燈精靈在哪裡?點一點他。','Where is the Genie? Tap him.'], hotspots:[{actor:'genie',ok:1,why:['對!藍色的精靈!','Yes, the big blue Genie!']},{actor:'abu',ok:0,why:['這是小猴子阿布。','That is Abu the monkey.']}] },
     5:{ type:'pick', q:['他們坐什麼飛上天?','What did they fly on?'], opts:[{a:'carpet',t:['魔毯','Magic carpet'],ok:1,why:['對!魔毯飛上夜空。','Yes! The magic carpet.']},{a:'boat',t:['小船','A boat'],ok:0,why:['船不會飛喔。','Boats cannot fly.']},{a:'horse',t:['馬','A horse'],ok:0,why:['不是騎馬喔。','Not a horse.']}] },
@@ -1700,6 +1707,7 @@ STORIES.push({ id:'merida', title:['勇敢傳說','Brave'],
             ['n',['從此母女倆常常一起騎馬,也常常一起聊天。','From then on, mother and daughter often rode horses together and talked together.'],['merida laugh @騎馬|rode','elinor nod @聊天|talked','fx confetti @一起|together']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 77, words: [['BOW', '🏹', ['弓', 'bow']], ['BEAR', '🐻', ['熊', 'bear']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['梅莉達最會做什麼?','What is Merida best at?'], opts:[{p:'🏹',t:['射箭','Archery'],ok:1,why:['對!她是神射手。','Yes! She is a great archer.']},{p:'🧵',t:['縫衣服','Sewing'],ok:0,why:['她比較喜歡射箭喔。','She likes archery better.']},{p:'🎻',t:['拉琴','Fiddle'],ok:0,why:['不是這個喔。','Not that one.']}] },
     2:{ type:'memory', q:['翻翻看,找出一樣的圖!','Flip the cards and find the pairs!'], cards:[{a:'merida',t:['梅莉達','Merida']},{p:'🏹',t:['弓箭','Bow']},{p:'🎯',t:['靶子','Target']}] },
     5:{ type:'pick', q:['媽媽吃了蛋糕,變成了什麼?','What did Mother turn into after eating the cake?'], opts:[{a:'bearMom',t:['熊','Bear'],ok:1,why:['對!變成了一隻大黑熊。','Yes! A big black bear.']},{p:'🐸',t:['青蛙','Frog'],ok:0,why:['那是另一個故事喔。','That is a different story.']},{p:'🐦',t:['小鳥','Bird'],ok:0,why:['不是小鳥喔。','Not a bird.']}] },
@@ -1968,6 +1976,7 @@ STORIES.push({ id:'moana', title:['莫娜','Moana'],
             ['n',['莫娜回到家鄉,成了最棒的航海家。','Moana went home and became the best wayfinder of all.'],['moana jump @家鄉|home','maui wave @航海家|wayfinder','fx confetti @最棒|best','heihei jump @最棒|best']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 78, words: [['BOAT', '⛵', ['船', 'boat']], ['SEA', '🌊', ['海', 'sea']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['大海送給莫娜什麼?','What did the ocean give Moana?'], opts:[{p:'💚',t:['綠寶石','Green stone'],ok:1,why:['對!那是特菲蒂的心。','Yes! The heart of Te Fiti.']},{p:'🐟',t:['魚','A fish'],ok:0,why:['不是魚喔。','Not a fish.']},{p:'⛵',t:['船','A boat'],ok:0,why:['船是後來的事喔。','The boat came later.']}] },
     2:{ type:'find', q:['小雞黑黑在哪裡?點一點牠。','Where is Heihei the rooster? Tap him.'], hotspots:[{actor:'heihei',ok:1,why:['對!是小雞黑黑!','Yes, Heihei!']},{actor:'pua',ok:0,why:['這是小豬噗噗喔。','That is Pua the pig.']}] },
     4:{ type:'pair', q:['把他們配起來。','Match them up.'], pairs:[[{a:'moana',t:['莫娜','Moana']},{p:'⛵',t:['航海','Sailing']}],[{a:'mauih',t:['毛伊','Maui']},{p:'🎣',t:['魚鉤','Hook']}],[{a:'tefiti',t:['特菲蒂','Te Fiti']},{p:'🌸',t:['花朵','Flowers']}]] },
@@ -2167,6 +2176,7 @@ STORIES.push({ id:'mulan', title:['花木蘭','Mulan'],
             ['n',['後來李翔也來看她,他們成了好朋友。','Later Shang came to see her, and they became good friends.'],['shang go 70 @李翔|Shang','mulan turn 1 @李翔|Shang','shang nod @好朋友|friends','mulan wave @好朋友|friends','fx sparkle 50 60 @好朋友|friends']] ] }
   ],
   levels:{
+      4: { type: 'spell', seed: 79, words: [['TEA', '🍵', ['茶', 'tea']], ['HAT', '🎩', ['帽子', 'hat']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['木蘭為什麼去當兵?','Why did Mulan join the army?'], opts:[{a:'fazhou',t:['保護爸爸','To protect Father'],ok:1,why:['對!她很愛爸爸。','Yes! She loves her father.']},{p:'🎈',t:['好玩','For fun'],ok:0,why:['不是去玩喔。','Not for fun.']},{p:'👑',t:['當皇帝','To be Emperor'],ok:0,why:['不是這個原因喔。','That is not why.']}] },
     2:{ type:'find', q:['小龍木須在哪裡?點一點牠。','Where is Mushu the dragon? Tap him.'], hotspots:[{actor:'mushu',ok:1,why:['對!紅色的小龍木須!','Yes, little red Mushu!']},{actor:'sold1',ok:0,why:['這是士兵喔,再找找看。','That is a soldier. Look again.']}] },
     3:{ type:'pick', q:['誰是軍營的長官?','Who is the army captain?'], opts:[{a:'shang',t:['李翔','Shang'],ok:1,why:['對!他訓練新兵。','Yes! He trains the soldiers.']},{a:'emperor',t:['皇帝','Emperor'],ok:0,why:['皇帝住在皇宮喔。','The Emperor lives in the palace.']},{a:'fazhou',t:['爸爸','Father'],ok:0,why:['爸爸留在家裡喔。','Father stayed home.']}] },
@@ -2235,6 +2245,7 @@ STORIES.push({ id:'pea', title:['豌豆公主','The Princess and the Pea'],
             ['n',['那顆小豌豆,被放進了博物館,到現在還在喔!','And that little pea was put in a museum. It is still there today!'],['pea pop @豌豆|pea','fx sparkle pea #9ad06a @博物館|museum','peaP laugh @現在|today','prince point pea @還在|still']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 80, words: [['BED', '🛏️', ['床', 'bed']], ['PEA', '🌱', ['豌豆', 'pea']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pick', q:['王子想娶什麼樣的人?','Who did the prince want to marry?'], opts:[{p:'👑',t:['真正的公主','A real princess'],ok:1,why:['對!他要找真正的公主。','Yes! A real princess.']},{p:'🐸',t:['青蛙','A frog'],ok:0,why:['那是另一個故事喔。','That is a different story.']},{p:'🐉',t:['一條龍','A dragon'],ok:0,why:['不是龍喔。','Not a dragon.']}] },
     4:{ type:'dress', q:['公主全身濕透了,幫她換上乾淨的衣服!','The princess is soaked. Help her change into dry clothes!'], a:'peaP', colors:['#e8a0c0','#a8c8e8','#f2c94c','#c8a0e8'] },
     5:{ type:'diff', q:['找不同!右邊的圖少了什麼?','Spot the difference! What is missing on the right?'], hide:['queen','stack'] },
@@ -2326,6 +2337,7 @@ STORIES.push({ id:'pocahontas', title:['風中奇緣','Pocahontas'],
             ['n',['寶嘉康蒂留下來守護大家的和平,風把葉子吹向遠方的船。','Pocahontas stayed to keep the peace, and the wind carried leaves to the faraway ship.'],['smith go 64 @守護|stayed','smith fade @遠方|faraway','poca wave @遠方|faraway','fx confetti @葉子|leaves','poca face none @和平|peace']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 81, words: [['LEAF', '🍃', ['葉子', 'leaf']], ['TREE', '🌳', ['樹', 'tree']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'memory', q:['翻翻看,找出一樣的圖!','Flip the cards and find the pairs!'], cards:[{a:'poca',t:['寶嘉康蒂','Pocahontas']},{a:'meeko',t:['米克','Meeko']},{p:'🍃',t:['葉子','Leaf']}] },
     2:{ type:'pick', q:['柳樹婆婆叫寶嘉康蒂用什麼去聽?','What did Grandmother Willow say to listen with?'], opts:[{p:'❤️',t:['用心','Your heart'],ok:1,why:['對!用心去聽。','Yes! Listen with your heart.']},{p:'👂',t:['大耳朵','Big ears'],ok:0,why:['不只是耳朵喔。','Not just your ears.']},{p:'📯',t:['號角','A horn'],ok:0,why:['不是號角喔。','Not a horn.']}] },
     4:{ type:'find', q:['小浣熊米克在哪裡?點一點牠。','Where is Meeko the raccoon? Tap him.'], hotspots:[{actor:'meeko',ok:1,why:['找到米克了!','You found Meeko!']},{actor:'smith',ok:0,why:['這是約翰喔,再找找看。','That is John. Look again.']}] },
@@ -2433,6 +2445,7 @@ STORIES.push({ id:'rapunzel', title:['長髮公主','Tangled'],
             ['n',['樂佩和費林在一起,從此過著幸福快樂的日子。','Rapunzel and Flynn were together and lived happily ever after.'],['flynn go 40','rapun2 turn -1 @費林|Flynn','fx hearts rapun2 @幸福|happily','fx hearts flynn @快樂|happily']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 82, words: [['SUN', '☀️', ['太陽', 'sun']], ['HAIR', '💇', ['頭髮', 'hair']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['樂佩最想看什麼?','What does Rapunzel want to see?'], opts:[{p:'🏮',t:['天燈','Floating lights'],ok:1,why:['對!生日的天燈。','Yes! The birthday lights.']},{p:'🌊',t:['大海','The sea'],ok:0,why:['不是大海喔。','Not the sea.']},{p:'❄️',t:['下雪','Snow'],ok:0,why:['不是下雪喔。','Not snow.']}] },
     1:{ type:'pick', q:['樂佩用什麼打昏費林?','What did Rapunzel use to bonk Flynn?'], opts:[{p:'🍳',t:['平底鍋','Frying pan'],ok:1,why:['對!咚一聲!','Yes! Bonk!']},{a:'rock',t:['石頭','A rock'],ok:0,why:['不是石頭喔。','Not a rock.']},{p:'🧸',t:['玩具','A toy'],ok:0,why:['不是玩具,再想想。','Not a toy. Try again.']}] },
     4:{ type:'find', q:['變色龍在哪裡?點一點牠。','Where is the chameleon? Tap him.'], hotspots:[{actor:'pascal',ok:1,why:['對!是小綠帕斯卡!','Yes, it is Pascal!']},{actor:'flynn',ok:0,why:['這是費林喔。','That is Flynn.']}] },
@@ -2521,6 +2534,7 @@ STORIES.push({ id:'raya', title:['尋龍使者:拉雅','Raya and the Last Dragon
             ['raya',['爸爸!大家終於又在一起了。','Father! We are all together again at last.'],['fx rain off','raya run 14 @爸爸|Father','raya hug @在一起|together','benja hug @在一起|together','fx confetti @終於|last','namaari bow @大家|all']] ] }
   ],
   levels:{
+      4: { type: 'spell', seed: 83, words: [['GEM', '💎', ['寶石', 'gem']], ['MAP', '🗺️', ['地圖', 'map']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pick', q:['爸爸希望五個國家怎麼樣?','What did Father want the five lands to do?'], opts:[{p:'🤝',t:['當好朋友','Be friends'],ok:1,why:['對!他希望大家團結。','Yes! He wanted everyone united.']},{p:'⚔️',t:['打一架','Fight'],ok:0,why:['不是喔,他不想打架。','No, he did not want a fight.']},{p:'🏃',t:['躲起來','Hide'],ok:0,why:['不是躲起來喔。','Not hiding.']}] },
     3:{ type:'memory', q:['翻翻看,找出一樣的圖!','Flip the cards and find the pairs!'], cards:[{a:'raya',t:['拉雅','Raya']},{a:'tuktuk',t:['嘟嘟','Tuk Tuk']},{p:'💎',t:['龍珠','Gem']}] },
     5:{ type:'find', q:['哪一位是會煮湯的小男孩蹦恩?','Which one is Boun, the boy who cooks soup?'], hotspots:[{actor:'boun',ok:1},{actor:'tong',ok:0,why:['這是大個子通喔。','That is big Tong.']},{actor:'sisu',ok:0,why:['這是龍希蘇喔。','That is Sisu the dragon.']}] },
@@ -2683,6 +2697,7 @@ STORIES.push({ id:'sleeping', title:['睡美人','Sleeping Beauty'],
             ['n',['他們從此過著幸福快樂的日子。','And they lived happily ever after.'],['fx hearts aurora @幸福|happily','fx hearts prince @快樂|ever','aurora turn @快樂|ever']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 84, words: [['MOON', '🌙', ['月亮', 'moon']], ['BED', '🛏️', ['床', 'bed']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pick', q:['公主會被什麼刺到手指?','What will prick the princess\'s finger?'], opts:[{a:'wheel',t:['紡車','Spinning wheel'],ok:1,why:['對!紡車上的針。','Yes! The spinning wheel.']},{p:'🌹',t:['玫瑰','A rose'],ok:0,why:['不是玫瑰喔。','Not a rose.']},{p:'🍎',t:['蘋果','An apple'],ok:0,why:['蘋果是白雪公主的故事喔。','The apple is from Snow White.']}] },
     2:{ type:'pick', q:['仙女為什麼把公主藏起來?','Why did the fairies hide the princess?'], opts:[{p:'🛡️',t:['保護她','To keep her safe'],ok:1,why:['對!保護她不被詛咒。','Yes! To keep her safe.']},{p:'🙈',t:['玩遊戲','A game'],ok:0,why:['不是玩遊戲喔。','Not a game.']},{p:'🗺️',t:['迷路了','She got lost'],ok:0,why:['不是迷路喔。','She was not lost.']}] },
     6:{ type:'find', q:['刺到公主的東西在哪裡?點一點它。','What pricked her finger? Tap it.'], hotspots:[{actor:'wheel',ok:1,why:['對!是紡車。','Yes, the spinning wheel!']},{actor:'mal',ok:0,why:['這是黑魔女,再找找看。','That is Maleficent. Look again.']}] },
@@ -2776,6 +2791,7 @@ STORIES.push({ id:'snow', title:['白雪公主','Snow White'],
             ['n',['王子帶公主回到城堡,從此過著幸福快樂的日子。','The prince took her to his castle, and they lived happily ever after.'],['coffin fade','snow go 50 262 @回到|took','d1 face none','d2 stand','d6 stand','d1 jump @幸福|happily','d3 jump @幸福|happily','d5 jump @幸福|happily','fx confetti @幸福|happily','fx hearts snow @快樂|ever']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 85, words: [['PIE', '🥧', ['派', 'pie']], ['DOG', '🐶', ['小狗', 'dog']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pick', q:['獵人最後怎麼做?','What did the Huntsman do?'], opts:[{p:'🏃‍♀️',t:['放她逃走','Let her run'],ok:1,why:['對!獵人心軟了。','Yes! He let her go.']},{p:'🏰',t:['帶回城堡','Took her back'],ok:0,why:['不是喔,皇后想傷害她。','No. The Queen wanted to hurt her.']},{p:'🌲',t:['丟在森林','Left her'],ok:0,why:['再想想,他叫她快逃。','He told her to run.']}] },
     2:{ type:'find', q:['帶路的小鳥在哪裡?點一點牠。','Where is the little bird? Tap it.'], hotspots:[{actor:'bird',ok:1,why:['對!小鳥帶路!','Yes, the bird led the way!']},{actor:'bunny',ok:0,why:['這是小兔子喔。','That is the bunny.']}] },
     5:{ type:'pair', q:['把他們配起來。','Match them up.'], pairs:[[{a:'snow',t:['白雪公主','Snow White']},{p:'🧹',t:['打掃','Cleaning']}],[{a:'dwarf',t:['小矮人','Dwarf']},{p:'⛏️',t:['挖礦','Mining']}],[{a:'queen',t:['皇后','Queen']},{a:'mirror',t:['魔鏡','Mirror']}]] },
@@ -2958,6 +2974,7 @@ TPART.LV = (() => {
     cake: (seed, qq, win) => ({ type: 'cake', seed, tiers: [{ rounds: 2, len: 2, kinds: 3, peekMs: 0 }, { rounds: 2, len: 3, kinds: 3, peekMs: 0 }, { rounds: 3, len: 3, kinds: 4, peekMs: 0 }], q: qq, win }),
     catch: (seed, drops, qq, win) => ({ type: 'catch', seed, icon: '🧺', drops, tiers: [{ need: 5, total: 12, fall: 4.8, gap: 1.2, bad: .001 }, { need: 7, total: 14, fall: 4.2, gap: 1.1, bad: .001 }, { need: 9, total: 16, fall: 3.6, gap: 1, bad: .08 }], q: qq, win }),
     simon: (seed, icons, qq, win) => ({ type: 'simon', seed, icons, tiers: [{ rounds: 2 }, { rounds: 3 }, { rounds: 4 }], q: qq, win }),
+    spell: (seed, words, qq, win) => ({ type: 'spell', seed, words, tiers: [{ distract: 0, glow: 1, ghost: 1 }, { distract: 2, glow: 1, ghost: 1 }, { distract: 3, glow: 0, ghost: 0 }], q: qq || q('拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'), win: win || q('拼對了!你會拼英文單字了!', 'You spelled it! Great job!') }),
     shadow: (seed, kinds, qq, win) => ({ type: 'shadow', seed, kinds, tiers: [{ rounds: 2, opts: 2 }, { rounds: 3, opts: 3 }, { rounds: 4, opts: 3 }], q: qq || q('哪一個影子是牠?', 'Which shadow is this?'), win: win || q('都找對了!', 'You matched them all!') }),
     count: (seed, icons, qq, win) => ({ type: 'count', seed, icons, tiers: [{ rounds: 2, max: 3 }, { rounds: 3, max: 4 }, { rounds: 3, max: 4 }], q: qq || q('數數看,有幾個?', 'Count them. How many are there?'), win: win || q('數得真準!', 'Great counting!') }),
     sortb: (seed, cats, qq, win) => ({ type: 'sortb', seed, cats, tiers: [{ total: 4 }, { total: 5 }, { total: 6 }], q: qq || q('把東西分到對的籃子!', 'Put each thing in the right basket!'), win: win || q('分得好整齊!', 'So neatly sorted!') }),
@@ -3162,6 +3179,7 @@ STORIES.push({ id:'tiana', title:['公主與青蛙','The Princess and the Frog']
             ['n',['他們一起開了餐廳,客人天天都來吃飯。','Together they opened their restaurant, and guests came every day.'],['tiana jump @餐廳|restaurant','naveen emo 🎵 @一起|Together','louis emo 🎺 @客人|guests','louis jump @天天|every','fx confetti @天天|every','fx hearts tiana @吃飯|day']] ] }
   ],
   levels:{
+      3: { type: 'spell', seed: 86, words: [['SOUP', '🍲', ['湯', 'soup']], ['PIG', '🐷', ['小豬', 'pig']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     0:{ type:'pick', q:['蒂安娜的夢想是什麼?','What is Tiana\'s dream?'], opts:[{p:'🍽️',t:['開餐廳','A restaurant'],ok:1,why:['對!她最愛做菜。','Yes! She loves to cook.']},{p:'👑',t:['當公主','Be a princess'],ok:0,why:['她想的是餐廳喔。','She dreams of a restaurant.']},{p:'✈️',t:['去旅行','Travel'],ok:0,why:['不是旅行喔。','Not travel.']}] },
     2:{ type:'pick', q:['納文王子變成了什麼?','What did Prince Naveen turn into?'], opts:[{a:'frogN',t:['青蛙','A frog'],ok:1,why:['對!他變成了青蛙。','Yes! A frog.']},{a:'bird',t:['小鳥','A bird'],ok:0,why:['不是小鳥喔。','Not a bird.']},{a:'louis',t:['鱷魚','An alligator'],ok:0,why:['鱷魚是路易喔。','Louis is the alligator.']}] },
     4:{ type:'find', q:['愛吹小號的鱷魚在哪裡?點一點牠。','Where is the alligator who plays trumpet? Tap him.'], hotspots:[{actor:'louis',ok:1,why:['對!是鱷魚路易!','Yes, it is Louis!']},{actor:'frogN',ok:0,why:['這是青蛙納文喔。','That is Frog Naveen.']}] },
@@ -3237,6 +3255,7 @@ STORIES.push({ id:'tiana', title:['公主與青蛙','The Princess and the Frog']
         L('inky', '這是我第一次跳舞!', 'This is my very first dance!', 'inky spin @跳舞|dance;heartping jump @第一次|first;romi clap @跳舞|dance'))
     ],
     levels: {
+      3: LV.spell(88, [['FISH', '🐟', ['魚', 'fish']], ['SEA', '🌊', ['海', 'sea']]]),
       1: LV.shadow(31, ['heartping','bubbleping','shellping','starping']),
       5: LV.count(32, ['🐟','🐚','⭐'], ['數數看,有幾個?', 'Count them. How many are there?']),
       9: LV.torch(33, ['bubbleping','shellping','starping','heartping'], ['黑黑的地方,用手電筒找朋友!', 'It is dark here. Find friends with your torch!']),
@@ -3291,6 +3310,7 @@ STORIES.push({ id:'tiana', title:['公主與青蛙','The Princess and the Frog']
         L('moonping', '原來朋友在身邊,黑黑的也不可怕。', 'With friends beside me, the dark is not scary at all.', 'moonping spin @朋友|friends;romi clap @不可怕|scary;heartping jump @身邊|beside'))
     ],
     levels: {
+      3: LV.spell(89, [['STAR', '⭐', ['星星', 'star']], ['MOON', '🌙', ['月亮', 'moon']]]),
       1: LV.count(34, ['⭐','🌙','☄️'], ['數數看,有幾個?', 'Count them. How many are there?']),
       5: LV.trail(35, ['照著 1、2、3,點亮星星的路!', 'Follow 1, 2, 3 and light the star path!']),
       9: LV.sortb(36, [{icon:'☀️',label:['白天','Day'],items:['☀️','🌤️','🌻']},{icon:'🌙',label:['夜晚','Night'],items:['🌙','⭐','🦉']}]),
@@ -3345,6 +3365,7 @@ STORIES.push({ id:'tiana', title:['公主與青蛙','The Princess and the Frog']
         L('flowerping', '今天的願望是:換我們照顧你。', 'Today\'s wish: now it is our turn to take care of you.', 'flowerping spin @照顧|care;romi clap @願望|wish;heartping jump @今天|Today'))
     ],
     levels: {
+      3: LV.spell(90, [['TREE', '🌳', ['樹', 'tree']], ['LEAF', '🍃', ['葉子', 'leaf']]]),
       1: LV.torch(37, ['leafping','acornping','flowerping','heartping'], ['樹洞裡黑黑的,用手電筒找朋友!', 'It is dark in the hollow. Find friends with your torch!']),
       5: LV.shadow(38, ['leafping','acornping','flowerping','heartping']),
       9: LV.count(39, ['🍃','🌰','🌸'], ['數數看,有幾個?', 'Count them!']),
@@ -3398,6 +3419,7 @@ STORIES.push({ id:'tiana', title:['公主與青蛙','The Princess and the Frog']
         L('n', '大瞌睡怪抱著枕頭,打著呼嚕睡著了。晚安。', 'Hugging a pillow, the big monster fell fast asleep. Good night.', 'fx zz mumu @睡著|asleep;romi wave @晚安|Good'))
     ],
     levels: {
+      3: LV.spell(91, [['BED', '🛏️', ['床', 'bed']], ['MOON', '🌙', ['月亮', 'moon']]]),
       1: LV.trail(40, ['點亮星星,送大家去睡覺!', 'Light the stars and send everyone to bed!']),
       5: LV.sortb(41, [{icon:'💤',label:['睡覺用','For sleep'],items:['🛏️','🧸','🌙']},{icon:'🎈',label:['玩耍用','For play'],items:['🎈','🚗','🪁']}]),
       9: LV.shadow(42, ['sleepping','teddyping','cloudping','heartping']),
@@ -3668,6 +3690,7 @@ STORIES.push({ id:'wish', title:['星願','Wish'],
             ['star',['艾霞,送妳一根魔法棒,妳來幫大家完成願望吧!','Asha, here is a magic wand. Now you can help everyone with their wishes!'],['star spin','fx sparkle ashaF #fff4b0 @魔法棒|wand','ashaF lift @魔法棒|wand','ashaF laugh @完成|help','fx confetti @大家|everyone']] ] }
   ],
   levels:{
+      5: { type: 'spell', seed: 87, words: [['STAR', '⭐', ['星星', 'star']], ['MOON', '🌙', ['月亮', 'moon']]], glow: 1, q: ['拼拼看!點字母,拼出英文單字。', 'Spell it! Tap the letters to make the word.'], win: ['拼對了!你會拼英文單字了!', 'You spelled it! Great job!'] },
     1:{ type:'pick', q:['大家把願望交給國王以後,發生了什麼?','What happened after people gave their wishes to the king?'], opts:[{p:'😶',t:['忘記了','They forgot'],ok:1,why:['對!他們都忘記自己想要什麼。','Yes! They forgot what they wanted.']},{p:'🎉',t:['開派對','A party'],ok:0,why:['不是喔,再想一想。','No, think again.']},{p:'🌧️',t:['下大雨','Big rain'],ok:0,why:['不是下雨喔。','Not rain.']}] },
     3:{ type:'dress', q:['幫艾霞換一件漂亮的衣服去山丘看星星!','Dress Asha up to go see the stars on the hill!'], a:'asha', colors:['#7a4ab0','#e86a9a','#4ab0d0','#f2c94c'] },
     4:{ type:'diff', q:['找不同!右邊的圖少了誰?','Spot the difference! Who is missing on the right?'], hide:['star','goat'] },
@@ -5742,6 +5765,13 @@ STORIES.push({ id:'wish', title:['星願','Wish'],
 .tqdot.next{animation:tqpl 1.1s ease-in-out infinite}.tqdot.done{background:radial-gradient(circle at 35% 30%,#ffe0f0,#ff8cc0);color:#fff}@keyframes tqpl{50%{transform:scale(1.18)}}
 .tqln{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .tqdk{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s}.tqhid{position:absolute;width:70px;height:74px;margin:-37px 0 0 -37px;pointer-events:none;transition:transform .35s}.tqhid.got{transform:scale(1.25) translateY(-8px);z-index:3}
+.tqsl{position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center;gap:8px}.tqsl b{width:clamp(46px,11vw,64px);height:clamp(54px,12vw,70px);border-radius:14px;background:#fff;border:4px dashed #ffc4dd;color:#7a2d55;font-size:clamp(34px,8vw,46px);font-weight:800;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.tqsl b i{font-style:normal;opacity:.22}.tqsl b.on{border-style:solid;border-color:#7ad06a;background:#e4ffd8;transform:scale(1.08)}.tqsl b.on i{opacity:1}
+.tqpic{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:60px;line-height:1.1;text-align:center}.tqpic small{display:block;font-size:15px;color:#7a2d55;font-weight:700}
+.tqsay{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #ffc4dd;font-size:22px;padding:0;cursor:pointer}
+.tqtl{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 8px}
+.tqtl button{width:clamp(54px,13vw,72px);height:clamp(54px,13vw,72px);border-radius:16px;background:#fff;border:4px solid #ffc4dd;color:#7a2d55;font-size:clamp(30px,7vw,40px);font-weight:800;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .15s,opacity .3s}
+.tqtl button:active{transform:scale(.92)}.tqtl button.used{opacity:0;pointer-events:none;transform:scale(.4)}.tqtl button.no{animation:tqsh .4s}.tqtl button.glow{animation:tqpl 1s ease-in-out infinite;border-color:#ffd24a;background:#fff8d8}
 .tqsp{position:absolute;margin:-10px 0 0 -10px;font-size:18px;pointer-events:none;animation:tqtw 1.8s ease-in-out infinite}@keyframes tqtw{50%{opacity:.25;transform:scale(.7)}}`;
   document.head.appendChild(st);
   const TP = () => window.TPART, KINDS = () => Object.keys(TP().KINDS);
@@ -5826,7 +5856,27 @@ STORIES.push({ id:'wish', title:['星願','Wish'],
       return () => {}; }, {});
   };
 
-  ['shadow', 'count', 'sortb', 'trail', 'torch'].forEach(k => Levels.ARC.add(k));
+
+  /* 英文拼字:看圖、聽單字,把字母點成單字(每個字約 8~10 秒,兩個字約 15~20 秒) */
+  const sayEn = w => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w), v = (speechSynthesis.getVoices() || []).find(x => /^en/i.test(x.lang)); u.lang = 'en-US'; if (v) u.voice = v; u.rate = .75; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) {} };
+  const ABC = 'ABCDEFGHIJKLMNOPRSTUW';
+  Levels.spell = function (cfg, lb, win, hint) {
+    const words = (cfg.words || [['CAT', '🐱', ['貓', 'cat']]]).map(x => ({ w: String(x[0]).toUpperCase(), e: x[1], z: x[2] })), distract = cfg.distract == null ? 0 : cfg.distract, ghost = cfg.ghost == null ? 1 : cfg.ghost;
+    arena(cfg, lb, win, hint, words.length, (api, r) => { const f = api.field; f.style.background = cfg.bg || 'linear-gradient(#fff0f6,#e8f4ff)'; let round = 0, lock = false, p, wrong;
+      const load = () => { lock = false; p = 0; wrong = 0; const it = words[round], letters = it.w.split(''), pool = ABC.split('').filter(c => !letters.includes(c)), extra = shuf(pool, api.rnd).slice(0, distract); let tiles = shuf(letters.concat(extra), api.rnd); for (let k = 0; k < 4 && tiles.length > 2 && tiles.join('') === it.w; k++) tiles = shuf(letters.concat(extra), api.rnd);
+        f.innerHTML = `<div class="tqpic">${it.e}${it.z ? `<small>${T(ghost ? tx(it.z) : it.z[0])}</small>` : ''}</div><button class="tqsay">🔊</button><div class="tqsl">${letters.map(c => `<b><i>${ghost ? c : ''}</i></b>`).join('')}</div><div class="tqtl">${tiles.map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>`;
+        const slots = [...f.querySelectorAll('.tqsl b')], tb = [...f.querySelectorAll('.tqtl button')];
+        const lightNext = () => tb.forEach(b => b.classList.toggle('glow', !b.classList.contains('used') && b.dataset.c === letters[p] && (wrong >= 2 || cfg.glow)));
+        f.querySelector('.tqsay').onclick = e => { e.preventDefault(); sayEn(it.w.toLowerCase()); };
+        lite(api, r, () => sayEn(it.w.toLowerCase()), 500); lightNext();
+        tb.forEach(b => b.onpointerdown = e => { e.preventDefault(); if (lock || !api.alive(r) || b.classList.contains('used')) return;
+          if (b.dataset.c === letters[p]) { b.classList.add('used'); b.classList.remove('glow'); slots[p].classList.add('on'); slots[p].querySelector('i').textContent = letters[p]; tone(NT[p % 6], .22); p++; wrong = 0; lightNext();
+            if (p === letters.length) { lock = true; api.pop(50, 30, '💖'); lite(api, r, () => sayEn(it.w.toLowerCase()), 350); round++; api.add(1); if (round < words.length) lite(api, r, load, 1700); } }
+          else { b.classList.add('no'); tone(190, .18, .08, 'square'); api.miss(); wrong++; lightNext(); hint(['再找找看,下一個字母是哪個?', 'Look again. Which letter comes next?']); setTimeout(() => b.classList.remove('no'), 450); } }); };
+      load(); return () => { lock = true; try { speechSynthesis.cancel(); } catch (e) {} }; }, {});
+  };
+
+  ['shadow', 'count', 'sortb', 'trail', 'torch', 'spell'].forEach(k => Levels.ARC.add(k));
 })();
 
 
