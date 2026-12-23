@@ -3319,9 +3319,10 @@ EXT.push(A => {
 .tqsl b i{font-style:normal;opacity:.22}.tqsl b.on{border-style:solid;border-color:#7ad06a;background:#e4ffd8;transform:scale(1.08)}.tqsl b.on i{opacity:1}
 .tqpic{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:60px;line-height:1.1;text-align:center}.tqpic small{display:block;font-size:15px;color:#7a2d55;font-weight:700}
 .tqsay{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #ffc4dd;font-size:22px;padding:0;cursor:pointer}
-.tqtl{position:absolute;left:0;right:0;bottom:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 8px}
-.tqtl button{width:clamp(54px,13vw,72px);height:clamp(54px,13vw,72px);border-radius:16px;background:#fff;border:4px solid #ffc4dd;color:#7a2d55;font-size:clamp(30px,7vw,40px);font-weight:800;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .15s,opacity .3s}
-.tqtl button:active{transform:scale(.92)}.tqtl button.used{opacity:0;pointer-events:none;transform:scale(.4)}.tqtl button.no{animation:tqsh .4s}.tqtl button.glow{animation:tqpl 1s ease-in-out infinite;border-color:#ffd24a;background:#fff8d8}
+.tqkb{position:absolute;left:0;right:0;bottom:6px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px}.tqkb div{display:flex;gap:5px;justify-content:center;width:100%}
+.tqkb button{flex:0 1 clamp(24px,9vw,66px);min-width:0;height:clamp(42px,7.5vh,62px);border-radius:12px;background:#fff;border:3px solid #ffc4dd;border-bottom-width:6px;color:#7a2d55;font-size:clamp(16px,4.6vw,32px);font-weight:800;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .2s}
+.tqkb button:active,.tqkb button.hit{transform:translateY(3px) scale(.95);background:#e4ffd8;border-color:#7ad06a}.tqkb button.no{animation:tqsh .4s;background:#ffe4ec}.tqkb button.glow{animation:tqpl 1s ease-in-out infinite;border-color:#ffd24a;background:#fff8d8}
+.tqsl b.cur{border-color:#ffb43a;animation:tqpl 1.1s ease-in-out infinite}
 .tqsp{position:absolute;margin:-10px 0 0 -10px;font-size:18px;pointer-events:none;animation:tqtw 1.8s ease-in-out infinite}@keyframes tqtw{50%{opacity:.25;transform:scale(.7)}}`;
   document.head.appendChild(st);
   const TP = () => window.TPART, KINDS = () => Object.keys(TP().KINDS);
@@ -3407,23 +3408,29 @@ EXT.push(A => {
   };
 
 
-  /* 英文拼字:看圖、聽單字,把字母點成單字(每個字約 8~10 秒,兩個字約 15~20 秒) */
+  /* 英文拼字(打字版):看圖、聽單字,用畫面上的大鍵盤(或實體鍵盤)一個一個字母打出來。
+     打錯不會失敗:按鍵輕輕晃一下;連錯兩次就讓正確的鍵發亮。ghost=1 格子裡有淡淡的字母可以照著打,glow=1 一開始就亮下一個鍵。 */
   const sayEn = w => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w), v = (speechSynthesis.getVoices() || []).find(x => /^en/i.test(x.lang)); u.lang = 'en-US'; if (v) u.voice = v; u.rate = .75; u.pitch = 1.1; speechSynthesis.speak(u); } catch (e) {} };
-  const ABC = 'ABCDEFGHIJKLMNOPRSTUW';
+  const QW = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
   Levels.spell = function (cfg, lb, win, hint) {
-    const words = (cfg.words || [['CAT', '🐱', ['貓', 'cat']]]).map(x => ({ w: String(x[0]).toUpperCase(), e: x[1], z: x[2] })), distract = cfg.distract == null ? 0 : cfg.distract, ghost = cfg.ghost == null ? 1 : cfg.ghost;
-    arena(cfg, lb, win, hint, words.length, (api, r) => { const f = api.field; f.style.background = cfg.bg || 'linear-gradient(#fff0f6,#e8f4ff)'; let round = 0, lock = false, p, wrong;
-      const load = () => { lock = false; p = 0; wrong = 0; const it = words[round], letters = it.w.split(''), pool = ABC.split('').filter(c => !letters.includes(c)), extra = shuf(pool, api.rnd).slice(0, distract); let tiles = shuf(letters.concat(extra), api.rnd); for (let k = 0; k < 4 && tiles.length > 2 && tiles.join('') === it.w; k++) tiles = shuf(letters.concat(extra), api.rnd);
-        f.innerHTML = `<div class="tqpic">${it.e}${it.z ? `<small>${T(ghost ? tx(it.z) : it.z[0])}</small>` : ''}</div><button class="tqsay">🔊</button><div class="tqsl">${letters.map(c => `<b><i>${ghost ? c : ''}</i></b>`).join('')}</div><div class="tqtl">${tiles.map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>`;
-        const slots = [...f.querySelectorAll('.tqsl b')], tb = [...f.querySelectorAll('.tqtl button')];
-        const lightNext = () => tb.forEach(b => b.classList.toggle('glow', !b.classList.contains('used') && b.dataset.c === letters[p] && (wrong >= 2 || cfg.glow)));
+    const words = (cfg.words || [['CAT', '🐱', ['貓', 'cat']]]).map(x => ({ w: String(x[0]).toUpperCase(), e: x[1], z: x[2] })), ghost = cfg.ghost == null ? 1 : cfg.ghost;
+    arena(cfg, lb, win, hint, words.length, (api, r) => { const f = api.field; f.style.background = cfg.bg || 'linear-gradient(#fff0f6,#e8f4ff)'; f.style.height = 'clamp(320px,56vh,440px)'; let round = 0, lock = false, p, wrong, press = () => {};
+      const onKey = e => { if (!lb.isConnected) { document.removeEventListener('keydown', onKey); return; } if (e.repeat || !api.alive(r) || e.ctrlKey || e.metaKey || e.altKey) return; const c = (e.key || '').toUpperCase(); if (/^[A-Z]$/.test(c)) { e.preventDefault(); press(c); } };
+      document.addEventListener('keydown', onKey);
+      const load = () => { lock = false; p = 0; wrong = 0; const it = words[round], letters = it.w.split('');
+        f.innerHTML = `<div class="tqpic">${it.e}${it.z ? `<small>${T(ghost ? tx(it.z) : it.z[0])}</small>` : ''}</div><button class="tqsay">🔊</button><div class="tqsl">${letters.map(c => `<b><i>${ghost ? c : ''}</i></b>`).join('')}</div><div class="tqkb">${QW.map(row => `<div>${row.split('').map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>`).join('')}</div>`;
+        const slots = [...f.querySelectorAll('.tqsl b')], keys = {}; f.querySelectorAll('.tqkb button').forEach(b => keys[b.dataset.c] = b);
+        const mark = () => { slots.forEach((s, i) => s.classList.toggle('cur', i === p && !lock)); Object.values(keys).forEach(b => b.classList.toggle('glow', !lock && b.dataset.c === letters[p] && (wrong >= 2 || !!cfg.glow))); };
         f.querySelector('.tqsay').onclick = e => { e.preventDefault(); sayEn(it.w.toLowerCase()); };
-        lite(api, r, () => sayEn(it.w.toLowerCase()), 500); lightNext();
-        tb.forEach(b => b.onpointerdown = e => { e.preventDefault(); if (lock || !api.alive(r) || b.classList.contains('used')) return;
-          if (b.dataset.c === letters[p]) { b.classList.add('used'); b.classList.remove('glow'); slots[p].classList.add('on'); slots[p].querySelector('i').textContent = letters[p]; tone(NT[p % 6], .22); p++; wrong = 0; lightNext();
-            if (p === letters.length) { lock = true; api.pop(50, 30, '💖'); lite(api, r, () => sayEn(it.w.toLowerCase()), 350); round++; api.add(1); if (round < words.length) lite(api, r, load, 1700); } }
-          else { b.classList.add('no'); tone(190, .18, .08, 'square'); api.miss(); wrong++; lightNext(); hint(['再找找看,下一個字母是哪個?', 'Look again. Which letter comes next?']); setTimeout(() => b.classList.remove('no'), 450); } }); };
-      load(); return () => { lock = true; try { speechSynthesis.cancel(); } catch (e) {} }; }, {});
+        lite(api, r, () => sayEn(it.w.toLowerCase()), 500);
+        press = c => { if (lock) return; const b = keys[c];
+          if (c === letters[p]) { if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 180); } slots[p].classList.add('on'); slots[p].querySelector('i').textContent = letters[p]; tone(NT[p % 6], .22); p++; wrong = 0;
+            if (p === letters.length) { lock = true; api.pop(50, 30, '💖'); lite(api, r, () => sayEn(it.w.toLowerCase()), 350); round++; api.add(1); if (round < words.length) lite(api, r, load, 1700); }
+            mark(); }
+          else { if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 450); } tone(190, .18, .08, 'square'); api.miss(); wrong++; mark(); hint(['再找找看,下一個字母是哪個?', 'Look again. Which letter comes next?']); } };
+        Object.values(keys).forEach(b => b.onpointerdown = e => { e.preventDefault(); if (api.alive(r)) press(b.dataset.c); });
+        mark(); };
+      load(); return () => { lock = true; document.removeEventListener('keydown', onKey); try { speechSynthesis.cancel(); } catch (e) {} }; }, {});
   };
 
   ['shadow', 'count', 'sortb', 'trail', 'torch', 'spell'].forEach(k => Levels.ARC.add(k));
